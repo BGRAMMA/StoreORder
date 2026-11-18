@@ -9,7 +9,10 @@ import com.bgramma.storeorder.R
 import com.bgramma.storeorder.databinding.ItemMenuBinding
 import com.bgramma.storeorder.model.MenuModel
 
-class MenuAdapter(private var menuList : List<MenuModel>) : RecyclerView.Adapter<MenuAdapter.MenuViewHolder>() {
+class MenuAdapter(
+    private var menuList: List<MenuModel>,
+    private val onItemClick: (MenuModel) -> Unit
+) : RecyclerView.Adapter<MenuAdapter.MenuViewHolder>() {
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -23,8 +26,12 @@ class MenuAdapter(private var menuList : List<MenuModel>) : RecyclerView.Adapter
         holder: MenuViewHolder,
         position: Int
     ) {
-        holder.binding.tvMenuName.text = menuList[position].name
-        holder.binding.tvMenuPrice.text = menuList[position].price.toString()
+        val item = menuList[position]
+        holder.binding.tvMenuName.text = item.name
+        holder.binding.tvMenuPrice.text = item.price.toString() + "원"
+        holder.binding.root.setOnClickListener {
+            onItemClick(item)
+        }
     }
 
     override fun getItemCount(): Int {

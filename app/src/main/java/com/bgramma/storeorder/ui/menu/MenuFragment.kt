@@ -9,8 +9,8 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import com.bgramma.storeorder.databinding.FragmentMenuBinding
-import com.bgramma.storeorder.model.MenuModel
 import com.bgramma.storeorder.ui.SharedViewModel
+import com.bgramma.storeorder.ui.detail.MenuDetailDialog
 
 class MenuFragment : Fragment() {
 
@@ -18,8 +18,9 @@ class MenuFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val menuViewModel : MenuViewModel by viewModels()
-
     private val sharedViewModel: SharedViewModel by activityViewModels()
+
+    private val bundle = Bundle()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,7 +35,13 @@ class MenuFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.rvView.layoutManager = GridLayoutManager(requireContext(), 3)
 
-        val menuAdapter = MenuAdapter(emptyList())
+        val menuAdapter = MenuAdapter(emptyList()) { model ->
+            bundle.putSerializable("menu_data", model)
+            val detailDialog = MenuDetailDialog()
+            detailDialog.arguments = bundle
+            detailDialog.show(childFragmentManager, "MenuDetail")
+        }
+
         binding.rvView.adapter = menuAdapter
 
         sharedViewModel.selectedCategoryItem.observe(viewLifecycleOwner) { categoryId ->

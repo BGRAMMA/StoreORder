@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">StoreORder</string>
+    <string name="detail_add">장바구니 담기</string>
+    <string name="detail_close">닫기</string>
 </resources>

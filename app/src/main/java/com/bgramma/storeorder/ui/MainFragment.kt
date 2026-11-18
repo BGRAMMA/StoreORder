@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.bgramma.storeorder.R
 import com.bgramma.storeorder.databinding.FragmentMainBinding
+import com.bgramma.storeorder.ui.cart.CartFragment
 import com.bgramma.storeorder.ui.category.CategoryFragment
 import com.bgramma.storeorder.ui.menu.MenuFragment
 
@@ -32,6 +33,9 @@ class MainFragment : Fragment() {
 
         childFragmentManager.beginTransaction()
             .replace(R.id.fr_category, CategoryFragment()).commit()
+
+        childFragmentManager.beginTransaction()
+            .replace(R.id.fr_cart, CartFragment()).commit()
     }
 
     override fun onDestroyView() {
