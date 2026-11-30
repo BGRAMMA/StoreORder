@@ -13,4 +13,6 @@ object RetrofitClient {
 
     val menuApi : MenuApi = retrofit.create(MenuApi::class.java)
     val categoryApi : CategoryApi = retrofit.create(CategoryApi::class.java)
+
+    val orderApi : OrderApi = retrofit.create(OrderApi::class.java)
 }

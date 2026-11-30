@@ -2,15 +2,17 @@ package com.bgramma.storeorder.ui.cart
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bgramma.storeorder.databinding.ItemCartBinding
 import com.bgramma.storeorder.room.CartModel
+import com.bgramma.storeorder.util.toWonFormat
 
 class CartAdapter(
-    private var cartList: List<CartModel>,
     private val onDeleteClick : (CartModel) -> Unit,
     private val onUpdateItem : (CartModel, Int) -> Unit
-): RecyclerView.Adapter<CartAdapter.CartViewHolder>() {
+): ListAdapter<CartModel, CartAdapter.CartViewHolder>(diffCallback) {
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -26,7 +28,7 @@ class CartAdapter(
         holder: CartViewHolder,
         position: Int
     ) {
-        val item = cartList[position]
+        val item = getItem(position)
         holder.binding.tvMenuName.text = item.menuName
         holder.binding.btnDelete.setOnClickListener {
             onDeleteClick(item)
@@ -42,20 +44,28 @@ class CartAdapter(
             onUpdateItem(item, item.quantity - 1)
         }
 
-        holder.binding.tvPrice.text = item.price.toString() + "원"
-    }
-
-    override fun getItemCount(): Int {
-        return cartList.size
+        holder.binding.tvPrice.text = item.price.toWonFormat()
     }
 
     class CartViewHolder(val binding: ItemCartBinding)
         : RecyclerView.ViewHolder(binding.root) {
-
     }
 
-    fun updateCartList(newList: List<CartModel>) {
-        cartList = newList
-        notifyDataSetChanged()
+    companion object {
+        private val diffCallback = object: DiffUtil.ItemCallback<CartModel>() {
+            override fun areItemsTheSame(
+                oldItem: CartModel,
+                newItem: CartModel
+            ): Boolean {
+                return oldItem.cartId == newItem.cartId
+            }
+
+            override fun areContentsTheSame(
+                oldItem: CartModel,
+                newItem: CartModel
+            ): Boolean {
+                return oldItem == newItem
+            }
+        }
     }
 }

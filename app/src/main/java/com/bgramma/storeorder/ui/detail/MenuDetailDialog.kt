@@ -10,6 +10,7 @@ import androidx.fragment.app.activityViewModels
 import com.bgramma.storeorder.databinding.DialogMenuDetailBinding
 import com.bgramma.storeorder.model.MenuModel
 import com.bgramma.storeorder.ui.cart.CartViewModel
+import com.bgramma.storeorder.util.toWonFormat
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -91,6 +92,6 @@ class MenuDetailDialog : DialogFragment() {
 
     private fun updatePriceUI(model : MenuModel) {
         binding.tvMenuQuantity.text = quantity.toString()
-        binding.tvMenuPriceDetail.text = (model.price * quantity).toString()
+        binding.tvMenuPriceDetail.text = (model.price * quantity).toWonFormat()
     }
 }

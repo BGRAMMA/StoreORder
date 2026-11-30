@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bgramma.storeorder.R
 import com.bgramma.storeorder.databinding.ItemMenuBinding
 import com.bgramma.storeorder.model.MenuModel
+import com.bgramma.storeorder.util.toWonFormat
 
 class MenuAdapter(
     private var menuList: List<MenuModel>,
@@ -28,7 +29,7 @@ class MenuAdapter(
     ) {
         val item = menuList[position]
         holder.binding.tvMenuName.text = item.name
-        holder.binding.tvMenuPrice.text = item.price.toString() + "원"
+        holder.binding.tvMenuPrice.text = item.price.toWonFormat()
         holder.binding.root.setOnClickListener {
             onItemClick(item)
         }

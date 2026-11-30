@@ -1,10 +1,13 @@
 package com.bgramma.storeorder.ui.cart
 
 import android.util.Log
+import android.widget.Toast
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bgramma.storeorder.model.MenuModel
+import com.bgramma.storeorder.model.OrderInputDto
+import com.bgramma.storeorder.network.RetrofitClient
 import com.bgramma.storeorder.room.CartDao
 import com.bgramma.storeorder.room.CartModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -98,6 +101,36 @@ class CartViewModel @Inject constructor(
                 cartDao.updateCartItem(updatedItem)
             } catch (e: Exception) {
                 Log.e("CartViewModel", "장바구니 정보 변경 실패", e)
+            }
+        }
+    }
+
+    fun orderCartItem(
+        cartList: List<CartModel>,
+        onResult: (Boolean) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                val response = RetrofitClient.orderApi.postOrder(
+                    cartList.map { cartModel ->
+                        OrderInputDto(
+                            cartModel.menuId,
+                            3,
+                            cartModel.quantity
+                        )
+                    }
+                )
+
+                if ( response.isSuccessful ) {
+                    cartDao.clearCart()
+                    onResult(true)
+                } else {
+                    Log.e("CartViewModel", "네트워크 통신 실패 : " + response.code())
+                    onResult(false)
+                }
+            } catch (e: Exception) {
+                Log.e("CartViewModel", "주문 실패", e)
+                onResult(false)
             }
         }
     }
